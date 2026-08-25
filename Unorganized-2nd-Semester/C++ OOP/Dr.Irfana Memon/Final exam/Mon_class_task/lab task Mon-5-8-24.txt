@@ -1,0 +1,156 @@
+1.
+
+#include <iostream>
+using namespace std;
+
+int square(int num) {
+    return num * num;
+}
+
+int main() {
+    int number;
+    cout << "Enter a number: ";
+    cin >> number;
+    cout << "Square of " << number << " is: " << square(number);
+    return 0;
+}
+
+2.
+
+#include <iostream>
+using namespace std;
+
+void swapNumbers(int &a, int &b) {
+    int temp = a;
+    a = b;
+    b = temp;
+}
+
+int main() {
+    int num1 = 5, num2 = 10;
+    cout << "Before swapping - num1: " << num1 << ", num2: " << num2 << endl;
+    swapNumbers(num1, num2);
+    cout << "After swapping - num1: " << num1 << ", num2: " << num2;
+    return 0;
+}
+
+
+3.
+
+#include <iostream>
+using namespace std;
+
+bool isEven(int num) {
+    return num % 2 == 0;
+}
+
+int main() {
+    int number;
+    cout << "Enter a number: ";
+    cin >> number;
+    if (isEven(number)) {
+        cout << number << " is even.";
+    } else {
+        cout << number << " is odd.";
+    }
+    return 0;
+}
+
+
+4.
+
+#include <iostream>
+using namespace std;
+
+int factorial(int num) {
+    if (num == 0) {
+        return 1;
+    }
+    return num * factorial(num - 1);
+}
+
+int main() {
+    double sum = 0;
+    for (int i = 1; i <= 5; i++) {
+        sum += factorial(i) / i;
+    }
+    cout << "Sum of the series: " << sum;
+    return 0;
+}
+
+
+5.
+
+#include <iostream>
+using namespace std;
+
+void decimalToBinary(int num) {
+    if (num <= 1) {
+        cout << num;
+        return;
+    }
+    decimalToBinary(num / 2);
+    cout << num % 2;
+}
+
+int main() {
+    int decimalNumber;
+    cout << "Enter a decimal number: ";
+    cin >> decimalNumber;
+    cout << "Binary equivalent: ";
+    decimalToBinary(decimalNumber);
+    return 0;
+}
+
+
+6.
+
+#include <iostream>
+using namespace std;
+
+bool isPrime(int num) {
+    if (num <= 1) {
+        return false;
+    }
+    for (int i = 2; i <= num / 2; i++) {
+        if (num % i == 0) {
+            return false;
+        }
+    }
+    return true;
+}
+
+int main() {
+    int number;
+    cout << "Enter a number: ";
+    cin >> number;
+    if (isPrime(number)) {
+        cout << number << " is a prime number.";
+    } else {
+        cout << number << " is not a prime number.";
+    }
+    return 0;
+}
+
+
+7.
+
+#include <iostream>
+using namespace std;
+
+int findLargestElement(int arr[], int size) {
+    int max = arr[0];
+    for (int i = 1; i < size; i++) {
+        if (arr[i] > max) {
+            max = arr[i];
+        }
+    }
+    return max;
+}
+
+int main() {
+    int arr[] = {10, 20, 5, 15};
+    int size = sizeof(arr) / sizeof(arr[0]);
+    cout << "Largest element in the array: " << findLargestElement(arr, size);
+    return 0;
+}

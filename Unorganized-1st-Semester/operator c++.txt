@@ -1,0 +1,68 @@
+Operator precedence in C++ determines the order in which operators are evaluated in an expression.
+ When an expression contains multiple operators, they are not all evaluated at the same time; instead,
+ some operators take precedence over others. If operators with higher precedence appear in an expression,
+ they are evaluated first.
+
+Here is a list of some common C++ operators and their precedence, from highest to lowest:
+
+1. **Postfix increment and decrement:**
+   - `a++` and `a--`
+
+2. **Function call, array subscript, and member access:**
+   - `func()`
+   - `arr[index]`
+   - `obj.member`
+
+3. **Postfix increment and decrement (again):**
+   - `a++` and `a--` (yes, again; postfix operators have higher precedence than prefix)
+
+4. **Prefix increment and decrement:**
+   - `++a` and `--a`
+
+5. **Unary plus and minus, logical NOT, bitwise NOT:**
+   - `+a`, `-a`, `!a`, and `~a`
+
+6. **Type casting:**
+   - `(type)expression` or `typeid(type)`
+
+7. **Multiplication, division, and modulus:**
+   - `*`, `/`, `%`
+
+8. **Addition and subtraction:**
+   - `+`, `-`
+
+9. **Bitwise shift operators:**
+   - `<<` and `>>`
+
+10. **Relational operators:**
+    - `<`, `<=`, `>`, `>=`
+
+11. **Equality operators:**
+    - `==` and `!=`
+
+12. **Bitwise AND:**
+    - `&`
+
+13. **Bitwise XOR:**
+    - `^`
+
+14. **Bitwise OR:**
+    - `|`
+
+15. **Logical AND:**
+    - `&&`
+
+16. **Logical OR:**
+    - `||`
+
+17. **Conditional (ternary) operator:**
+    - `? :`
+
+18. **Assignment operators:**
+    - `=`, `+=`, `-=`, `*=`, `/=`, `%=`, `&=`, `|=`, `^=`, `<<=`, `>>=`
+
+Operators with higher precedence are evaluated before operators with lower precedence. For example, in the expression `a + b * c`, the multiplication operation `*` is performed before the addition operation `+` because multiplication has higher precedence.
+
+You can use parentheses to override the default precedence and explicitly specify the order of evaluation. Expressions inside parentheses are always evaluated first. For example, `(a + b) * c` ensures that the addition is performed before the multiplication.
+
+It's essential to understand operator precedence to write clear and unambiguous expressions in C++.

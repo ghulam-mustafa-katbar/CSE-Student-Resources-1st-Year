@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATM Machine</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding-top: 50px;
+      color: #fff;
+    
+    }
+    .container {
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      text-align: center;
+      margin-top: 20px;
+      border-style: double;
+      background-color: #007bff;
+    }
+    button {
+      display: block;
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+      border-color: #f3ff11;
+      border-style: solid;
+    }
+    h3{
+        float: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome to the ATM Machine!</h2>
+    <div id="output"></div>
+    <button onclick="checkCurrentAccountBalance()">Check Current Account Balance</button>
+    <button onclick="checkSavingsAccountBalance()">Check Savings Account Balance</button>
+    <button onclick="withdrawFromCurrentAccount()">Withdraw from Current Account</button>
+    <button onclick="withdrawFromSavingsAccount()">Withdraw from Savings Account</button>
+    <button onclick="exit()">Exit</button>
+  </div>
+<h3>Made By: Engr Ghulam Mustafa Katbar</h3>
+  <script>
+    let currentBalance = 10000; // Initial current account balance
+    let savingsBalance = 5000; // Initial savings account balance
+    const PIN_CODE = 1234; // PIN code
+
+    function output(message) {
+      document.getElementById("output").innerHTML = message;
+    }
+
+    function checkCurrentAccountBalance() {
+      output("Your current current account balance is: $" + currentBalance);
+    }
+
+    function checkSavingsAccountBalance() {
+      output("Your current savings account balance is: $" + savingsBalance);
+    }
+
+    function withdrawFromAccount(accountType) {
+      const pin = prompt("Enter your PIN code:");
+      
+      if (pin !== null && parseInt(pin) === PIN_CODE) {
+        const accountName = accountType === 1 ? "current" : "savings";
+        let accountBalance = accountType === 1 ? currentBalance : savingsBalance;
+        const amount = parseInt(prompt("Enter the amount to withdraw from your " + accountName + " account:"));
+
+        if (amount % 500 !== 0) {
+          output("Withdrawal amount must be a multiple of 500. Please try again.");
+        } else if (amount > accountBalance) {
+          output("Insufficient funds in your " + accountName + " account. Please try again.");
+        } else {
+          accountBalance -= amount;
+          if (accountType === 1) {
+            currentBalance = accountBalance;
+          } else {
+            savingsBalance = accountBalance;
+          }
+          output("Withdrawal successful. Remaining " + accountName + " account balance: $" + accountBalance);
+        }
+      } else {
+        output("Incorrect PIN code. Withdrawal failed.");
+      }
+    }
+
+    function withdrawFromCurrentAccount() {
+      withdrawFromAccount(1); // 1 indicates current account
+    }
+
+    function withdrawFromSavingsAccount() {
+      withdrawFromAccount(2); // 2 indicates savings account
+    }
+
+    function exit() {
+      output("Thank you for using the ATM Machine. Goodbye!");
+    }
+  </script>
+</body>
+</html>
